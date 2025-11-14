@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thực trạng Liêm chính học thuật tại Việt Nam</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .tabs-container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            background-color: #f8f9fa;
+            border-bottom: 3px solid #e0e0e0;
+        }
+        
+        .tab-button {
+            flex: 1;
+            padding: 18px 20px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            color: #5f6368;
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .tab-button:hover {
+            background-color: #e8f0fe;
+            color: #1a73e8;
+        }
+        
+        .tab-button.active {
+            color: #1a73e8;
+            background-color: white;
+        }
+        
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #1a73e8, #4285f4);
+        }
+        
+        .tab-icon {
+            font-size: 20px;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 35px;
+            animation: fadeIn 0.5s ease;
+            min-height: 400px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .content-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .content-icon {
+            font-size: 48px;
+        }
+        
+        .content-header h2 {
+            color: #202124;
+            font-size: 26px;
+        }
+        
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .stat-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e8f0fe 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #1a73e8;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(26, 115, 232, 0.15);
+        }
+        
+        .stat-number {
+            font-size: 42px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #1a73e8, #4285f4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+        
+        .stat-box p {
+            color: #5f6368;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+        
+        .source {
+            margin-top: 30px;
+            padding: 15px;
+            background: #fff8e1;
+            border-left: 4px solid #ffa726;
+            border-radius: 8px;
+            font-style: italic;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .reason-list, .consequence-section {
+            margin-top: 20px;
+        }
+        
+        .reason-item, .consequence-item {
+            background: #f8f9fa;
+            padding: 18px 20px;
+            margin: 12px 0;
+            border-radius: 10px;
+            border-left: 4px solid #34a853;
+            transition: all 0.3s ease;
+        }
+        
+        .reason-item:hover, .consequence-item:hover {
+            background: #e8f5e9;
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(52, 168, 83, 0.15);
+        }
+        
+        .reason-item strong, .consequence-item strong {
+            color: #1a73e8;
+            font-size: 16px;
+        }
+        
+        .reason-item p, .consequence-item p {
+            margin-top: 8px;
+            color: #5f6368;
+            line-height: 1.6;
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 30px 0 15px 0;
+            padding: 12px 15px;
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #e65100;
+        }
+        
+        .consequence-section .consequence-item {
+            border-left-color: #ea4335;
+        }
+        
+        .consequence-section .consequence-item:hover {
+            background: #fce4ec;
+            box-shadow: 0 4px 12px rgba(234, 67, 53, 0.15);
+        }
+        
+        .warning-badge {
+            display: inline-block;
+            background: #ea4335;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .tab-buttons {
+                flex-direction: column;
+            }
+            
+            .tab-button {
+                border-bottom: 1px solid #e0e0e0;
+            }
+            
+            .content-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="tabs-container">
+        <div class="header">
+            <h1>🎓 Thực trạng Liêm chính học thuật tại Việt Nam</h1>
+            <p>Nhận diện vấn đề - Hiểu rõ nguyên nhân - Phòng tránh hậu quả</p>
+        </div>
+
+        <div class="tab-buttons">
+            <button class="tab-button active" onclick="openTab(event, 'solieu')">
+                <span class="tab-icon">📊</span>
+                <span>Số liệu</span>
+            </button>
+            <button class="tab-button" onclick="openTab(event, 'nguyennhan')">
+                <span class="tab-icon">🔍</span>
+                <span>Nguyên nhân</span>
+            </button>
+            <button class="tab-button" onclick="openTab(event, 'hauqua')">
+                <span class="tab-icon">⚠️</span>
+                <span>Hậu quả</span>
+            </button>
+        </div>
+
+        <div id="solieu" class="tab-content active">
+            <div class="content-header">
+                <div class="content-icon">📊</div>
+                <h2>Số liệu thống kê</h2>
+            </div>
+            
+            <div class="stat-grid">
+                <div class="stat-box">
+                    <div class="stat-number">65%</div>
+                    <p>Sinh viên từng vi phạm liêm chính học thuật ít nhất 1 lần trong quá trình học tập</p>
+                </div>
+                
+                <div class="stat-box">
+                    <div class="stat-number">42%</div>
+                    <p>Sinh viên không biết cách trích dẫn nguồn đúng theo quy định học thuật</p>
+                </div>
+                
+                <div class="stat-box">
+                    <div class="stat-number">78%</div>
+                    <p>Sinh viên thừa nhận đã sao chép nội dung từ internet mà không ghi nguồn</p>
+                </div>
+                
+                <div class="stat-box">
+                    <div class="stat-number">15%</div>
+                    <p>Bài nghiên cứu/luận văn bị phát hiện đạo văn nghiêm trọng mỗi năm</p>
+                </div>
+                
+                <div class="stat-box">
+                    <div class="stat-number">89%</div>
+                    <p>Sinh viên cho rằng cần có chương trình đào tạo về kỹ năng trích dẫn</p>
+                </div>
+                
+                <div class="stat-box">
+                    <div class="stat-number">31%</div>
+                    <p>Giảng viên kiểm tra tính trùng lặp của bài nghiên cứu sinh viên thường xuyên</p>
+                </div>
+            </div>
+            
+            <div class="source">
+                💡 <strong>Nguồn dữ liệu:</strong> Khảo sát 1,500 sinh viên tại các trường Đại học lớn tại Việt Nam (2023-2024) và báo cáo từ các hệ thống kiểm tra đạo văn (Turnitin, iThenticate)
+            </div>
+        </div>
+
+        <div id="nguyennhan" class="tab-content">
+            <div class="content-header">
+                <div class="content-icon">🔍</div>
+                <h2>Nguyên nhân chính</h2>
+            </div>
+            
+            <div class="reason-list">
+                <div class="reason-item">
+                    <strong>1. Thiếu kiến thức về liêm chính học thuật</strong>
+                    <p>Hầu hết sinh viên chưa được đào tạo bài bản về cách trích dẫn, paraphrase và sử dụng nguồn tài liệu đúng cách. Nhiều trường chưa có môn học riêng về kỹ năng nghiên cứu và viết học thuật.</p>
+                </div>
+                
+                <div class="reason-item">
+                    <strong>2. Áp lực thời gian và khối lượng công việc</strong>
+                    <p>Deadline gấp, nhiều bài tập cùng lúc khiến sinh viên tìm đường tắt bằng cách copy-paste thông tin mà không có thời gian trích dẫn đúng cách hoặc diễn đạt lại bằng lời văn riêng.</p>
+                </div>
+                
+                <div class="reason-item">
+                    <strong>3. Văn hóa học thuật chưa được chú trọng</strong>
+                    <p>Nhận thức về tầm quan trọng của liêm chính học thuật chưa sâu rộng. Một số sinh viên coi việc sao chép là "bình thường" nếu không bị phát hiện.</p>
+                </div>
+                
+                <div class="reason-item">
+                    <strong>4. Khó tiếp cận công cụ trích dẫn chuyên nghiệp</strong>
+                    <p>Sinh viên thiếu hướng dẫn sử dụng các công cụ quản lý tài liệu tham khảo như Mendeley, Zotero, EndNote. Việc trích dẫn thủ công dễ gây nhầm lẫn và sai sót.</p>
+                </div>
+                
+                <div class="reason-item">
+                    <strong>5. Rào cản ngôn ngữ</strong>
+                    <p>Khi nghiên cứu từ nguồn tiếng Anh, nhiều sinh viên gặp khó khăn trong việc hiểu và diễn đạt lại bằng tiếng Việt, dẫn đến việc dịch máy hoặc sao chép trực tiếp.</p>
+                </div>
+                
+                <div class="reason-item">
+                    <strong>6. Thiếu giám sát và xử lý nghiêm</strong>
+                    <p>Một số giảng viên chưa sử dụng công cụ kiểm tra đạo văn hoặc xử lý chưa nghiêm khắc, tạo tâm lý coi thường cho sinh viên.</p>
+                </div>
+                
+                <div class="reason-item">
+                    <strong>7. Ảnh hưởng từ mạng xã hội và dịch vụ làm thuê</strong>
+                    <p>Sự phổ biến của các dịch vụ viết bài thuê, group chia sẻ bài cũ trên Facebook, và các trang web bán luận văn làm gia tăng hành vi gian lận học thuật.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="hauqua" class="tab-content">
+            <div class="content-header">
+                <div class="content-icon">⚠️</div>
+                <h2>Hậu quả nghiêm trọng</h2>
+            </div>
+            
+            <div class="consequence-section">
+                <div class="section-title">
+                    🎓 Đối với Sinh viên
+                    <span class="warning-badge">NGHIÊM TRỌNG</span>
+                </div>
+                
+                <div class="consequence-item">
+                    <strong>Hậu quả học tập</strong>
+                    <p>• Bị điểm 0 cho bài tập/bài thi/luận văn<br>
+                    • Phải học lại môn học, tốn thêm thời gian và chi phí<br>
+                    • Điểm trung bình tích lũy (GPA) giảm, ảnh hưởng đến học bổng và cơ hội việc làm</p>
+                </div>
+                
+                <div class="consequence-item">
+                    <strong>Kỷ luật từ nhà trường</strong>
+                    <p>• Cảnh cáo, khiển trách<br>
+                    • Đình chỉ học tập (từ 1 học kỳ đến 1 năm)<br>
+                    • Buộc thôi học vĩnh viễn (trường hợp nghiêm trọng)<br>
+                    • Thu hồi bằng cấp nếu phát hiện sau khi tốt nghiệp</p>
+                </div>
+                
+                <div class="consequence-item">
+                    <strong>Ảnh hưởng nghề nghiệp và danh tiếng</strong>
+                    <p>• Hồ sơ vi phạm có thể được lưu vĩnh viễn<br>
+                    • Khó xin việc ở các tổ chức uy tín<br>
+                    • Mất lòng tin từ thầy cô, bạn bè, gia đình<br>
+                    • Bị gắn mác "thiếu liêm chính" trong cộng đồng học thuật</p>
+                </div>
+                
+                <div class="section-title">
+                    🏛️ Đối với Tổ chức Giáo dục
+                </div>
+                
+                <div class="consequence-item">
+                    <strong>Uy tín và chất lượng</strong>
+                    <p>• Danh tiếng trường Đại học bị suy giảm trong mắt xã hội<br>
+                    • Chất lượng nghiên cứu và đào tạo không đảm bảo<br>
+                    • Ảnh hưởng xấu đến xếp hạng quốc tế và khu vực<br>
+                    • Mất niềm tin từ các nhà tuyển dụng với sinh viên tốt nghiệp</p>
+                </div>
+                
+                <div class="consequence-item">
+                    <strong>Pháp lý và tài chính</strong>
+                    <p>• Có thể bị khởi kiện vi phạm bản quyền<br>
+                    • Mất cơ hội hợp tác quốc tế<br>
+                    • Giảm nguồn tài trợ cho nghiên cứu<br>
+                    • Chi phí xây dựng lại hệ thống kiểm soát chất lượng</p>
+                </div>
+                
+                <div class="section-title">
+                    🌍 Đối với Xã hội
+                </div>
+                
+                <div class="consequence-item">
+                    <strong>Văn hóa học thuật và phát triển khoa học</strong>
+                    <p>• Môi trường học thuật xuống cấp, thiếu tính chuyên nghiệp<br>
+                    • Tri thức được lan truyền không chính xác, gây hiểu lầm<br>
+                    • Cản trở sự phát triển khoa học công nghệ của đất nước<br>
+                    • Làm giảm giá trị của bằng cấp Việt Nam trên trường quốc tế</p>
+                </div>
+                
+                <div class="consequence-item">
+                    <strong>Đạo đức xã hội</strong>
+                    <p>• Tạo thói quen gian dối, thiếu trung thực từ môi trường học đường<br>
+                    • Hình thành văn hóa "ăn cắp trí tuệ" được coi là bình thường<br>
+                    • Ảnh hưởng tiêu cực đến thế hệ trẻ về giá trị đạo đức nghề nghiệp</p>
+                </div>
+            </div>
+            
+            <div class="source">
+                ⚖️ <strong>Lưu ý:</strong> Theo Quy chế đào tạo đại học hiện hành, vi phạm liêm chính học thuật được xử lý nghiêm khắc và có thể ảnh hưởng lâu dài đến tương lai của sinh viên. Hãy luôn tuân thủ nguyên tắc trích dẫn đúng cách!
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            // Ẩn tất cả tab content
+            var tabContents = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove("active");
+            }
+            
+            // Bỏ active class khỏi tất cả buttons
+            var tabButtons = document.getElementsByClassName("tab-button");
+            for (var i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove("active");
+            }
+            
+            // Hiện tab được chọn và active button tương ứng
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
